@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-cloth | Online clothing store</title>
+
+    <link rel="icon" href="images/logo.png">
+
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+     <!--file css-->
+     <link rel="stylesheet" href="css/style.css">
+    
+
+     
+     
+</head>
+
+<header>
+    <div class="top_header">
+        <div class="container">
+            <a href="#" class="logo"><img src="images/logo-removebg-preview (1).png" alt="logo"></a>
+
+            <form action="" class="search_box">
+
+                
+
+            <input type="text" name="search" id="search" placeholder="search for prodects" required>
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            </form>
+<div class="header_icon">
+
+<div class="icon">
+<a href="#">
+    <i class="fa-solid fa-heart"></i>
+    <span class="count count_favourite">0</span>
+</a>
+</div>
+
+<div  ondblclick="open_cart()" class="icon">
+<a href="#">
+    <i class="fa-solid fa-cart-shopping"></i>
+    <span class="count count_item">0</span>
+</a>
+</div>
+
+    </div>
+   </div>
+</div>
+
+<div class="bottom_header">
+    <div class="container">
+        <nav class="nav">
+            <div class="category_nav">
+
+                <div onclick="open_cate_list()" class="category_botton">
+
+                    <i class="fa-solid fa-bars"></i>
+                    <p>browse category</p>
+                    <i class="fa-solid fa-angle-down"></i>
+                </div>
+
+                <div class="category_nav_list">
+                <a href="#">Men</a>
+                <a href="#">Women</a>
+                <a href="#">Kids</a>
+                
+                </div>
+            </div>
+
+            <ul class="nav_linls">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="aboutas.html">About us </a></li>
+                <li><a href="blog.html">Blog</a></li>
+                
+            </ul>
+        </nav>
+
+<div class="login_signup btns">
+<a href="login.html" class="butn">login <i class="fa-solid fa-right-to-bracket"></i></a>
+<a href="signup.html" class="butn">sign up <i class="fa-solid fa-user-plus"></i></a>
+</div>
+    </div>
+</div>
+
+</header>
+
+<body>
+    <div class="form-container">
+
+        <h2>Signup</h2>
+
+        <input type="text" id="name" placeholder="Full Name">
+
+        <input type="email" id="email" placeholder="Email">
+
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="signup()">Signup</button>
+        
+        <div class="message" id="message"></div>
+        <div class="link">
+          Already have an account? <a href="login.html">Login</a>
+        </div>
+      </div>
+      
+
+
+
+      <script>
+        function signup() {
+          const name = document.getElementById('name').value.trim();
+          const email = document.getElementById('email').value.trim();
+          const password = document.getElementById('password').value.trim();
+          const message = document.getElementById('message');
+      
+          if (!name || !email || !password) {
+            message.textContent = 'Please fill in all fields!';
+            message.classList.remove('success');
+            return;
+          }
+      
+          if (!validateEmail(email)) {
+            message.textContent = 'Invalid email address!';
+            message.classList.remove('success');
+            return;
+          }
+      
+          if (password.length < 6) {
+            message.textContent = 'Password must be at least 6 characters!';
+            message.classList.remove('success');
+            return;
+          }
+      
+          message.textContent = 'Signup successful!';
+          message.classList.add('success');
+        }
+      
+        function validateEmail(email) {
+          const re = /\S+@\S+\.\S+/;
+          return re.test(email);
+        }
+      </script>
+      
+
+<footer>
+    <div class="container">
+
+        <div class="big_row">
+            <img class="logo_footer" src="images/logofooter.png" alt="">
+            <p>E-cloth is your perfect destination for shopping 
+                diverse and high-quality clothing for kids, men, and women</p>
+
+            <div class="icons_footer">
+                <a href="#"><i class="fa-solid fa-phone"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#"><i class="fa-brands fa-square-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <h4>Find It Fast</h4>
+            <div class="linkes">
+                <a href="#"><i class="fa-solid fa-caret-right"></i>men</a>
+                <a href="#"><i class="fa-solid fa-caret-right"></i>women</a>
+                <a href="#"><i class="fa-solid fa-caret-right"></i>kids</a>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <h4>Quick Links</h4>
+            <div class="linkes">
+                <a href="#"><i class="fa-solid fa-caret-right"></i>Your Account</a>
+                <a href="#"><i class="fa-solid fa-caret-right"></i>Returns & Exchanges</a>
+                <a href="#"><i class="fa-solid fa-caret-right"></i>Shipping & Delivery</a>
+                <a href="#"><i class="fa-solid fa-caret-right"></i>Shipping Price & Shipping Time</a>
+
+
+            </div>
+        </div>
+
+        <div class="row">
+            <h4>Sevice us</h4>
+            <div class="linkes">
+                <a href="#"><i class="fa-solid fa-caret-right"></i>Support Center</a>
+                <a href="#"><i class="fa-solid fa-caret-right"></i>Privacy Policy</a>
+                <a href="#"><i class="fa-solid fa-caret-right"></i>Help</a>
+                <a href="#"><i class="fa-solid fa-caret-right"></i>FAQS</a>
+
+
+            </div>
+        </div>
+
+    </div>
+
+
+<div class="bottom_footer">
+    <div class="container">
+        <p>&copy; <span>E-cloth</span> All Rights Reserved</p>
+
+        <div class="payment_img">
+            <img src="images/card.png" alt="">
+            <img src="images/visa (1).png" alt="">
+            <img src="images/paypal.png" alt="">
+            <img src="images/cash-payment.png" alt="">
+
+        </div>
+
+    </div>
+</div>
+</footer>
+
+ <!-- file js -->
+ <script src="js/submit_checkout.js"></script>
+ <script src="js/main.js"></script>
+ 
+ 
+</body>
+</html>
